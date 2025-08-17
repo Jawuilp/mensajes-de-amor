@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Mensaje Para Ti</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para aplicar las fuentes */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, #message-display {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-rose-50 text-gray-800">
+
+    <!-- Contenedor principal centrado -->
+    <main class="min-h-screen flex flex-col items-center justify-center p-4 text-center">
+        
+        <!-- Contenedor del mensaje -->
+        <div class="h-32 flex items-center justify-center">
+            <p id="message-display" class="text-2xl md:text-3xl lg:text-4xl text-rose-800 opacity-0 transition-opacity duration-1000">
+                Presiona el botón para un mensaje...
+            </p>
+        </div>
+
+        <!-- Botón principal -->
+        <button id="message-button" class="mt-8 px-8 py-4 bg-rose-500 text-white font-medium rounded-full shadow-lg hover:bg-rose-600 focus:outline-none focus:ring-4 focus:ring-rose-300 transition-all duration-300 transform hover:scale-105">
+            Un pensamiento para nosotros
+        </button>
+
+    </main>
+
+    <!-- Pie de página sutil -->
+    <footer class="absolute bottom-4 w-full text-center text-rose-400 text-sm">
+        <p>Hecho con ❤️ para momentos especiales</p>
+    </footer>
+
+    <script>
+        // --- Referencias a los elementos del DOM ---
+        const messageButton = document.getElementById('message-button');
+        const messageDisplay = document.getElementById('message-display');
+
+        // --- Colección de mensajes poéticos ---
+        const messages = [
+            "Eres mi sol en el día más nublado.",
+            "Contigo, cada momento es mi lugar favorito.",
+            "En tu sonrisa encuentro la paz que mi alma necesita.",
+            "Nuestro amor es un poema escrito en las estrellas.",
+            "Caminar a tu lado es el mejor viaje de mi vida.",
+            "Eres el sueño que no sabía que tenía.",
+            "Gracias por pintar mi mundo de colores.",
+            "Tu amor es el ancla que me mantiene firme en la tormenta.",
+            "Cada día te elijo de nuevo, y lo haría mil veces más.",
+            "Eres mi refugio, mi hogar, mi todo.",
+            "A tu lado, la vida es una melodía perfecta.",
+            "Tu abrazo tiene el poder de reconstruir mis pedazos.",
+            "En el libro de mi vida, eres mi capítulo favorito.",
+            "No eres Google, pero tienes todo lo que busco.",
+            "Que la casualidad nos dure para siempre.",
+            "Eres esa bonita historia que siempre me gustará contar.",
+            "Juntos es mi sitio favorito en el mundo.",
+            "Me di cuenta de que estaba enamorado cuando empecé a ver tu rostro en cada persona.",
+            "Si sé lo que es el amor, es gracias a ti.",
+            "Eres la respuesta a todas mis plegarias.",
+            "Mi único deseo es que estés en todos mis mañanas.",
+            "Contigo, el 'para siempre' se siente corto.",
+            "Eres la pieza que le faltaba a mi rompecabezas.",
+            "Gracias por ser mi aventura y mi calma al mismo tiempo.",
+            "El universo conspiró para que estuviéramos juntos.",
+            "Descubrí que el amor verdadero existe cuando llegaste a mi vida.",
+            "Tu risa es la banda sonora de mis días más felices.",
+            "Eres mi faro en la oscuridad, guiándome siempre a casa.",
+            "No hay nada que me guste más que construir un futuro contigo.",
+            "Amarte es como respirar, ¿cómo podría detenerme?"
+        ];
+        
+        let lastMessageIndex = -1;
+
+        // --- Función para mostrar un mensaje ---
+        function showMessage() {
+            // 1. Asegurarse de que el nuevo mensaje no sea el mismo que el anterior
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * messages.length);
+            } while (randomIndex === lastMessageIndex);
+            
+            lastMessageIndex = randomIndex;
+            const randomMessage = messages[randomIndex];
+
+            // 2. Animar la salida del mensaje actual
+            messageDisplay.classList.remove('opacity-100');
+            messageDisplay.classList.add('opacity-0');
+
+            // 3. Esperar a que termine la animación de salida para cambiar el texto y animar la entrada
+            setTimeout(() => {
+                messageDisplay.textContent = randomMessage;
+                messageDisplay.classList.remove('opacity-0');
+                messageDisplay.classList.add('opacity-100');
+            }, 500); // Este tiempo debe coincidir con la duración de la transición
+        }
+
+        // --- Event Listener para el botón ---
+        messageButton.addEventListener('click', showMessage);
+        
+        // --- Mostrar el mensaje inicial con una animación suave al cargar la página ---
+        window.addEventListener('load', () => {
+             setTimeout(() => {
+                messageDisplay.classList.remove('opacity-0');
+                messageDisplay.classList.add('opacity-100');
+            }, 100);
+        });
+
+    </script>
+
+</body>
+</html>
